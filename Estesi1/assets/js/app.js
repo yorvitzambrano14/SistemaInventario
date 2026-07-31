@@ -1,3 +1,5 @@
+console.log("APP.JS CARGADO");
+
 // STORAGE INTEGRADO
 const STORAGE_DATA = 'inventarioData';
 const STORAGE_BASE = 'inventarioBase';
@@ -151,12 +153,19 @@ function getTransferencias() {
 }
 
 // ✅ VERIFICACIÓN DE SESIÓN AL INICIAR
-document.addEventListener("DOMContentLoaded", function() {
-    if(localStorage.getItem('loggedIn') !== 'true') {
-        window.location.href = 'login.html';
-        return;
+document.addEventListener("DOMContentLoaded", function () {
+    try {
+        if (localStorage.getItem("loggedIn") !== "true") {
+            window.location.href = "login.html";
+            return;
+        }
+
+        init();
+
+    } catch (error) {
+        console.error("Error al iniciar la aplicación:", error);
+        alert("Ocurrió un error al iniciar la aplicación. Revisa la consola (F12).");
     }
-    init();
 });
 
 let currentTipo = 'PC';
